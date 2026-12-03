@@ -1,0 +1,87 @@
+{
+  "explanation_scale": "log-odds",
+  "background": "training data only (200 rows)",
+  "sample_size": 500,
+  "ranking": [
+    {
+      "feature": "loan_to_income_ratio",
+      "transformed_feature": "num__loan_to_income_ratio",
+      "mean_abs_shap": 1.0990520076794474
+    },
+    {
+      "feature": "employment_type_salaried",
+      "transformed_feature": "cat__employment_type_salaried",
+      "mean_abs_shap": 0.3338253257142887
+    },
+    {
+      "feature": "debt_to_income_ratio",
+      "transformed_feature": "num__debt_to_income_ratio",
+      "mean_abs_shap": 0.29875625926192895
+    },
+    {
+      "feature": "existing_loans",
+      "transformed_feature": "num__existing_loans",
+      "mean_abs_shap": 0.1625323991025157
+    },
+    {
+      "feature": "employment_type_business",
+      "transformed_feature": "cat__employment_type_business",
+      "mean_abs_shap": 0.09361105655924659
+    },
+    {
+      "feature": "employment_type_unemployed",
+      "transformed_feature": "cat__employment_type_unemployed",
+      "mean_abs_shap": 0.06822321542501225
+    },
+    {
+      "feature": "monthly_income",
+      "transformed_feature": "num__monthly_income",
+      "mean_abs_shap": 0.05596011948156561
+    },
+    {
+      "feature": "existing_emi",
+      "transformed_feature": "num__existing_emi",
+      "mean_abs_shap": 0.04299287751045989
+    },
+    {
+      "feature": "tenure_months",
+      "transformed_feature": "num__tenure_months",
+      "mean_abs_shap": 0.038599662475756344
+    },
+    {
+      "feature": "interest_rate",
+      "transformed_feature": "num__interest_rate",
+      "mean_abs_shap": 0.03432081438061123
+    },
+    {
+      "feature": "requested_amount",
+      "transformed_feature": "num__requested_amount",
+      "mean_abs_shap": 0.023975884665137066
+    },
+    {
+      "feature": "other_income",
+      "transformed_feature": "num__other_income",
+      "mean_abs_shap": 0.017484669553106215
+    },
+    {
+      "feature": "employment_type_student",
+      "transformed_feature": "cat__employment_type_student",
+      "mean_abs_shap": 0.014664603068065857
+    },
+    {
+      "feature": "work_experience",
+      "transformed_feature": "num__work_experience",
+      "mean_abs_shap": 0.010394005143418915
+    },
+    {
+      "feature": "employment_type_self-employed",
+      "transformed_feature": "cat__employment_type_self-employed",
+      "mean_abs_shap": 0.01019305841037808
+    },
+    {
+      "feature": "monthly_expenses",
+      "transformed_feature": "num__monthly_expenses",
+      "mean_abs_shap": 0.004303910914848267
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "algorithm": "IsolationForest",
+  "contamination": 0.03,
+  "random_state": 42,
+  "app_features": [
+    "monthly_income",
+    "other_income",
+    "monthly_expenses",
+    "existing_emi",
+    "existing_loans",
+    "work_experience",
+    "requested_amount",
+    "interest_rate",
+    "tenure_months",
+    "loan_to_income_ratio",
+    "debt_to_income_ratio",
+    "employment_type"
+  ],
+  "tx_features": [
+    "amount",
+    "dayofweek",
+    "day",
+    "month",
+    "transaction_type",
+    "transaction_frequency",
+    "transaction_status"
+  ],
+  "application_risk_thresholds": {
+    "p50": -0.08379109959986727,
+    "p90": -0.026182803106769303
+  },
+  "transaction_risk_thresholds": {
+    "p50": -0.13491982948674344,
+    "p90": -0.04558892689170463
+  },
+  "transaction_metrics": {
+    "confusion_matrix": [
+      [
+        5660,
+        160
+      ],
+      [
+        166,
+        14
+      ]
+    ],
+    "precision": 0.08045977011494253,
+    "recall": 0.07777777777777778,
+    "f1": 0.07909604519774012,
+    "roc_auc": 0.76452892325315,
+    "anomaly_rate": 0.029,
+    "false_positive_rate": 0.027491408934707903
+  },
+  "note": "Application model is unsupervised (no is_anomaly labels). Transaction metrics evaluated against synthetic is_anomaly labels."
+}

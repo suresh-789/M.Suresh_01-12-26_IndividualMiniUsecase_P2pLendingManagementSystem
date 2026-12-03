@@ -1,0 +1,36 @@
+{
+  "best_model": "random_forest",
+  "seed": 42,
+  "max_dti": 0.35,
+  "features": [
+    "monthly_income",
+    "other_income",
+    "monthly_expenses",
+    "existing_emi",
+    "existing_loans",
+    "work_experience",
+    "interest_rate",
+    "tenure_months",
+    "employment_type"
+  ],
+  "metrics": {
+    "linear_regression": {
+      "mae": 66546.72475379557,
+      "rmse": 99373.563721472,
+      "r2": 0.8367676287732915,
+      "cv_r2_mean": 0.837474980422308
+    },
+    "random_forest": {
+      "mae": 9704.751602065146,
+      "rmse": 19557.646232099134,
+      "r2": 0.9936773705134638,
+      "cv_r2_mean": 0.9902226678477414
+    },
+    "rule_baseline": {
+      "mae": 0.0,
+      "rmse": 0.0,
+      "r2": 1.0
+    }
+  },
+  "target": "rule-generated synthetic maximum affordable principal"
+}

@@ -1,0 +1,39 @@
+# render.yaml - Render Blueprint for P2P Lending System
+# Deploy: https://dashboard.render.com/blueprints/new
+
+services:
+  # Backend API (Node/Express)
+  - type: web
+    name: p2p-backend
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: node server.js
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: AI_SERVICE_TOKEN
+        generateValue: true
+      - key: AI_SERVICE_URL
+        value: http://p2p-ai-service:8000
+      - key: NODE_ENV
+        value: production
+    healthCheckPath: /api/health
+
+  # AI Service (Python/FastAPI) - PRIVATE, not publicly accessible
+  - type: web
+    name: p2p-ai-service
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./ai-service/Dockerfile
+    envVars:
+      - key: AI_SERVICE_TOKEN
+        fromService:
+          name: p2p-backend
+          envVarKey: AI_SERVICE_TOKEN
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite

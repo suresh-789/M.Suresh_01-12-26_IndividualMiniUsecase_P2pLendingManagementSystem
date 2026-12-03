@@ -1,0 +1,23 @@
+{
+  "name": "p2p-lender",
+  "version": "1.0.0",
+  "description": "P2P Lender Management System (MERN)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "concurrently -n API,WEB -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node --watch server.js",
+    "dev:web": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build"
+  },
+  "dependencies": {
+    "bcryptjs": "2.4.3",
+    "dotenv": "^18.0.10",
+    "express": "4.21.2",
+    "mongoose": "8.9.5"
+  },
+  "devDependencies": {
+    "concurrently": "9.1.2"
+  }
+}
