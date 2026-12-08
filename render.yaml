@@ -13,11 +13,13 @@ services:
       - key: MONGO_URI
         sync: false
       - key: AI_SERVICE_TOKEN
-        generateValue: true
+        value: p2p-ai-shared-secret-2026-secure-random-xyz789
       - key: AI_SERVICE_URL
         value: http://p2p-ai-service:8000
       - key: NODE_ENV
         value: production
+      - key: FRONTEND_URL
+        sync: false
     healthCheckPath: /api/health
 
   # AI Service (Python/FastAPI) - PRIVATE, not publicly accessible
@@ -28,10 +30,7 @@ services:
     dockerfilePath: ./ai-service/Dockerfile
     envVars:
       - key: AI_SERVICE_TOKEN
-        fromService:
-          type: web
-          name: p2p-backend
-          envVarKey: AI_SERVICE_TOKEN
+        value: p2p-ai-shared-secret-2026-secure-random-xyz789
       - key: GEMINI_API_KEY
         sync: false
       - key: OPENAI_PROVIDER
